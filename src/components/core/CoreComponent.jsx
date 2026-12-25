@@ -71,7 +71,7 @@ const CoreComponent = (props) => {
     };
   }, [bindClickEvent, i13nNode, executeEvent, DOMNode]);
 
-  // update modal if changes
+  // update model if it changes
   useEffect(() => {
     i13nNode?.updateModel(i13nModel);
   }, [i13nNode, i13nModel]);

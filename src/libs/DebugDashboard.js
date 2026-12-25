@@ -25,7 +25,7 @@ const legacyRoot = (container) => ({
 });
 /* eslint-enable react/no-deprecated */
 
-// Dashboard only used in client side, could safely defered load
+// Dashboard only used in client side, could safely defer loading
 const Dashboard = lazy(() => import(/* webpackChunkName: "i13n-debug-dashboard" */ '../components/debug/Dashboard'));
 
 let supportClassList = false;
