@@ -21,14 +21,14 @@
     "lint:fix": "eslint src --fix",
     "prepublish": "npm run dist",
     "test": "jest src --coverage --coverageReporters=lcov",
+    "test:package": "npm run dist && node tests/package/run.js",
     "unit": "jest src"
   },
   "dependencies": {
     "debug": "^4.1.1",
     "hoist-non-react-statics": "^3.3.0",
     "prop-types": "^15.7.2",
-    "react-in-viewport": "^1.0.0-alpha.16",
-    "subscribe-ui-event": "^3.0.0"
+    "react-in-viewport": "^1.0.0-alpha.16"
   },
   "devDependencies": {
     "@babel/cli": "^8.1.8",

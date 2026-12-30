@@ -7,9 +7,9 @@ import {
   useEffect,
   useState
 } from 'react';
-import { listen } from 'subscribe-ui-event';
 
 import { IS_DEBUG_MODE } from '../utils/variables';
+import listen from '../utils/listen';
 import clickHandler from '../libs/clickHandler';
 import DebugDashboard from '../libs/DebugDashboard';
 

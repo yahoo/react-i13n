@@ -10,12 +10,12 @@ import {
   useState,
   useRef,
 } from 'react';
-import { listen } from 'subscribe-ui-event';
 
 import clickHandler from '../../libs/clickHandler';
 import useDebugDashboard from '../../hooks/useDebugDashboard';
 import useScanLinks from '../../hooks/useScanLinks';
 import useViewportDetect from '../../hooks/useViewportDetect';
+import listen from '../../utils/listen';
 
 import I13nContext from './I13nContext';
 

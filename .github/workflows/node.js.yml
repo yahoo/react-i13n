@@ -23,6 +23,7 @@ jobs:
       - run: npm i
       - run: npm run lint
       - run: npm test
+      - run: npm run test:package
 
   dependabot-auto-merge:
     # Runs only after every build in the matrix has passed.

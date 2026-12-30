@@ -5,7 +5,8 @@
 
 import React, { Suspense, lazy } from 'react';
 import * as ReactDOM from 'react-dom';
-import { subscribe } from 'subscribe-ui-event';
+
+import listenResize from '../utils/listenResize';
 
 // react-dom/client only exists in React 18+, fall back to the legacy API for React 16/17
 let createRoot = null;
@@ -125,7 +126,7 @@ const DebugDashboard = function DebugDashboard(i13nNode) {
 
   const handleOnMount = () => {
     setupContainerPosition(DOMNode, container);
-    this.resizeHandler = subscribe('resize', () => {
+    this.resizeHandler = listenResize(() => {
       setupContainerPosition(DOMNode, container);
     });
   };
@@ -158,7 +159,7 @@ const DebugDashboard = function DebugDashboard(i13nNode) {
 
 DebugDashboard.prototype.destroy = function () {
   if (this.resizeHandler) {
-    this.resizeHandler.unsubscribe();
+    this.resizeHandler.remove();
   }
   if (this.container) {
     this.root.unmount();
