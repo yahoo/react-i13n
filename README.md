@@ -2,7 +2,7 @@
 
 [![npm version](https://badge.fury.io/js/react-i13n.svg)](http://badge.fury.io/js/react-i13n)
 ![Build Status](https://github.com/yahoo/react-i13n/actions/workflows/node.js.yml/badge.svg)
-[![Coverage Status](https://coveralls.io/repos/yahoo/react-i13n/badge.svg?branch=master&service=github)](https://coveralls.io/github/yahoo/react-i13n?branch=master)
+[![Coverage Status](https://coveralls.io/repos/yahoo/react-i13n/badge.svg?branch=main&service=github)](https://coveralls.io/github/yahoo/react-i13n?branch=main)
 
 `react-i13n` provides a performant, scalable and pluggable approach to instrumenting your React application.
 
@@ -17,7 +17,7 @@ Typically, you have to manually add instrumentation code throughout your applica
 * **Pluggable** - A pluggable interface lets you integrate any data analytics library (i.e. Google Analytics, Segment, etc). Take a look at the [available plugins](#available-plugins).
 * **Performant** - Tracking data (`i13nModel`) can be a plain JS object or custom function. This means you can [dynamically change tracking data](./docs/guides/integrateWithComponents.md#dynamic-i13n-model) without causing unnecessary re-renders.
 * **Adaptable** - If you are using an isomorphic framework (e.g. [Fluxible](http://fluxible.io)) to build your app, you can easily [change the tracking implementation](./docs/guides/createPlugins.md) on the server and client side. For example, to track page views, you can fire an http request on server and xhr request on the client.
-* **Optimizable** - We provide an option to enable viewport (integrating [subscribe-ui-event](https://github.com/yahoo/subscribe-ui-event)) checking for each `I13nNode`. Which means that data will only be beaconed when the node is in the viewport. This reduces the network usage for the user and provides better tracking details.
+* **Optimizable** - We provide an option to enable viewport (integrating [react-in-viewport](https://github.com/roderickhsiao/react-in-viewport)) checking for each `I13nNode`. Which means that data will only be beaconed when the node is in the viewport. This reduces the network usage for the user and provides better tracking details.
 * **Auto Scan Links** - Support [auto scan links](./docs/api/createI13nNode.md) for the cases you are not able to replace the component you are using to get it tracked, e.g., if you have dependencies or you are using `dangerouslySetInnerHTML`. We scan the tags you define on client side, track them and build nodes for them in i13n tree.
 
 ## Install
@@ -158,18 +158,15 @@ $ browserify index.js -t [ envify --NODE_ENV production  ] | uglifyjs -c > bundl
 
 ### Unit
 
-* `grunt unit` to run unit tests
-* `grunt cover` to generate the istanbul coverage report
+* `npm run unit` to run unit tests
+* `npm test` to run unit tests and generate the coverage report
 
 ### Functional
 
-* debug locally:
-   * `grunt functional-debug`
-   * check functional testing result on `http://127.0.0.1:9999/tests/functional/page.html`
-* run functional test on `saucelabs`:
-   * make sure you have a saucelab account setup, get the user id ane the access key
-   * setup [sauce-connect](https://docs.saucelabs.com/reference/sauce-connect/)
-   * `SAUCE_USERNAME={id} SAUCE_ACCESS_KEY={accessKey} grunt functional`
+The functional tests run the built library (`dist/`) on a real page in a real browser.
+
+* `npm run func` runs them once in a headless browser and exits with the result. It uses your installed Chrome; set `BROWSER_CHANNEL` (for example `BROWSER_CHANNEL=msedge`) to use another Chromium-based browser.
+* `npm run dev` serves the page on `http://127.0.0.1:9999/tests/functional/page.html` for debugging in any browser. Changes to `src/` and `tests/functional/` are rebuilt; reload the page to see them.
 
 ## License
 

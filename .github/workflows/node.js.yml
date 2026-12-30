@@ -2,9 +2,9 @@ name: Node.js CI
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
-    branches: [master]
+    branches: [main]
 
 jobs:
   build:
@@ -23,6 +23,7 @@ jobs:
       - run: npm i
       - run: npm run lint
       - run: npm test
+      - run: npm run test:package
 
   dependabot-auto-merge:
     # Runs only after every build in the matrix has passed.
