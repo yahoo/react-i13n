@@ -7,7 +7,7 @@ const debug = require('debug')('EventsQueue');
 
 /**
  * EventsQueue
- * Manager a event queue, all the event callback would be pending until the events are all executed completely,
+ * Manage an event queue, all the event callbacks would be pending until the events are all executed completely,
  * e.g., we don't want to fire click event and redirect user before some other events are finished
  *
  * @class EventsQueue

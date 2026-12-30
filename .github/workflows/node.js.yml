@@ -23,3 +23,33 @@ jobs:
       - run: npm i
       - run: npm run lint
       - run: npm test
+
+  dependabot-auto-merge:
+    # Runs only after every build in the matrix has passed.
+    needs: build
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+      - name: Merge minor and patch updates
+        # Minor releases of 0.x packages can be breaking, so only their patch
+        # updates are merged. Minors with an unknown previous version also wait.
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          (steps.metadata.outputs.update-type == 'version-update:semver-minor' &&
+          !contains(steps.metadata.outputs.updated-dependencies-json, '"prevVersion":"0.') &&
+          !contains(steps.metadata.outputs.updated-dependencies-json, '"prevVersion":"v0.') &&
+          !contains(steps.metadata.outputs.updated-dependencies-json, '"prevVersion":""'))
+        run: gh pr merge "$PR_URL" --squash --match-head-commit "$HEAD_SHA"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
