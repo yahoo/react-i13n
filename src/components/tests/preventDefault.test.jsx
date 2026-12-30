@@ -18,15 +18,11 @@ const RootApp = setupI13n(({ children }) => children, {}, []);
 const flush = () => new Promise((resolve) => { setTimeout(resolve, 0); });
 
 describe('preventDefault from user click handlers', () => {
-  const windowLocation = window.location;
-
-  beforeEach(() => {
-    delete window.location;
-    window.location = { assign: jest.fn() };
-  });
+  // jsdom only implements navigation within the same page
+  const href = `${window.location.origin}/#next`;
 
   afterEach(() => {
-    window.location = windowLocation;
+    window.location.hash = '';
   });
 
   // https://github.com/yahoo/react-i13n/issues/569
@@ -66,7 +62,7 @@ describe('preventDefault from user click handlers', () => {
   it('should not follow the I13nAnchor href when an inner button calls preventDefault', async () => {
     const { getByText } = render(
       <RootApp>
-        <I13nAnchor href="https://www.yahoo.com">
+        <I13nAnchor href={href}>
           <button type="button" onClick={(e) => e.preventDefault()}>inner</button>
         </I13nAnchor>
       </RootApp>
@@ -75,19 +71,19 @@ describe('preventDefault from user click handlers', () => {
     fireEvent.click(getByText('inner'));
     await flush();
 
-    expect(window.location.assign).not.toHaveBeenCalled();
+    expect(window.location.hash).toEqual('');
   });
 
   it('should follow the I13nAnchor href when the click is not prevented', async () => {
     const { getByText } = render(
       <RootApp>
-        <I13nAnchor href="https://www.yahoo.com">link</I13nAnchor>
+        <I13nAnchor href={href}>link</I13nAnchor>
       </RootApp>
     );
 
     fireEvent.click(getByText('link'));
     await flush();
 
-    expect(window.location.assign).toHaveBeenCalledWith('https://www.yahoo.com/');
+    expect(window.location.href).toEqual(href);
   });
 });
