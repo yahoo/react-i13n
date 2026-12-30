@@ -74,7 +74,7 @@ class I13nComponentLevel1 extends React.Component {
           </I13nAnchor>
         </div>
         <div className="P(4px) M(4px) Bgc(#ececec) NormalButton">
-          <form action="/mock-destination-page.html">
+          <form action="./mock-destination-page.html">
             <input type="text" name="fname" />
             <I13nButton i13nModel={{ sec: `evel1-${itemsNumber}` }} href="./mock-destination-page.html">
               NormalButton
@@ -101,7 +101,7 @@ class I13nComponentLevel1 extends React.Component {
           </div>
         </I13nDiv>
         <I13nDiv i13nModel={{ sec: 'auto-scan' }} scanLinks={{ enable: true }}>
-          <a className="AutoScanLink" href="/mock-destination-page.html" target="_blank">
+          <a className="AutoScanLink" href="./mock-destination-page.html" target="_blank">
             AutoScanLink
           </a>
         </I13nDiv>
@@ -153,7 +153,7 @@ class I13nComponentLevel2Hidden extends React.Component {
         const linkText = `Link Level2 Hidden ${i}`;
         return (
           <div className="P(4px) M(4px) Bgc(#ececec)" key={i}>
-            <I13nAnchor href="/mock-destination-page.html" follow={false}>
+            <I13nAnchor href="./mock-destination-page.html" follow={false}>
               {linkText}
             </I13nAnchor>
           </div>
