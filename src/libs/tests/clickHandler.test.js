@@ -1,7 +1,4 @@
 /**
- * @jest-environment jsdom
- */
-/**
  * Copyright 2020, Yahoo! Inc.
  * Copyrights licensed under the New BSD License. See the accompanying LICENSE file for terms.
  */
@@ -12,27 +9,23 @@ let mockClickEvent;
 let mockOptions;
 
 describe('clickHandler', () => {
-  const windowLocation = window.location;
-  const windowParent = window.parent;
+  const originalWindow = global.window;
 
   beforeEach(() => {
-    // http://fb.me/react-polyfills
-    global.requestAnimationFrame = (callback) => {
-      setTimeout(callback, 0);
-    };
-
-    delete window.location;
-    delete window.parent;
-
-    window.location = {
-      assign: jest.fn()
-    };
-    window.parent = {
-      top: {
-        href: 'about:blank'
-      },
+    // jsdom does not allow window.location to be mocked, so use a fake window
+    global.window = {
       location: {
-        href: 'about:blank'
+        assign: jest.fn()
+      },
+      top: {
+        location: {
+          href: 'about:blank'
+        }
+      },
+      parent: {
+        location: {
+          href: 'about:blank'
+        }
       }
     };
 
@@ -51,8 +44,7 @@ describe('clickHandler', () => {
   });
 
   afterEach(() => {
-    window.location = windowLocation;
-    window.parent = windowParent;
+    global.window = originalWindow;
   });
 
   it('should run click handler correctly', (done) => {
