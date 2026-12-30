@@ -9,6 +9,3 @@ dist/
 junit.xml
 node_modules/
 results/
-tests/functional/css/
-tests/functional/i13n-functional.js
-tests/functional/main.js

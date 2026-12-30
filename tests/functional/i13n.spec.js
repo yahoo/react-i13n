@@ -11,9 +11,11 @@ describe('React I13n test', () => {
     expect(events.filter(({ name }) => name === 'pageview').length).to.eql(1);
   });
 
-  it('should fire an update event when dom change, should get i13n model updated', () => {
+  it('should fire an update event when dom change, should get i13n model updated', async () => {
     const hiddenBtn = document.querySelectorAll('.HiddenBtn')[0];
     hiddenBtn.click();
+    // React 18+ flushes the state update of a scripted click in a microtask
+    await Promise.resolve();
     const events = window.firedEvents;
     let currentEventCount = events.length;
     expect(events[currentEventCount - 2].name).to.eql('click');
@@ -109,11 +111,12 @@ describe('React I13n test', () => {
     expect(events[currentEventCount - 1].position).to.eql(1);
   });
 
-  it('should fire a enterViewport', (done) => {
-    const events = window.firedEvents;
-    setTimeout(() => {
-      expect(events.filter(({ name }) => name === 'enterViewport').length).to.greaterThan(1);
-      done();
-    });
+  it('should fire a enterViewport', async () => {
+    const countEvents = () => window.firedEvents.filter(({ name }) => name === 'enterViewport').length;
+    // IntersectionObserver reports with a rendered frame, so poll; mocha's timeout fails the test if it never does
+    while (countEvents() <= 1) {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    expect(countEvents()).to.be.greaterThan(1);
   });
 });

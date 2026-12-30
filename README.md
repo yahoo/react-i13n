@@ -158,18 +158,15 @@ $ browserify index.js -t [ envify --NODE_ENV production  ] | uglifyjs -c > bundl
 
 ### Unit
 
-* `grunt unit` to run unit tests
-* `grunt cover` to generate the istanbul coverage report
+* `npm run unit` to run unit tests
+* `npm test` to run unit tests and generate the coverage report
 
 ### Functional
 
-* debug locally:
-   * `grunt functional-debug`
-   * check functional testing result on `http://127.0.0.1:9999/tests/functional/page.html`
-* run functional test on `saucelabs`:
-   * make sure you have a saucelab account setup, get the user id ane the access key
-   * setup [sauce-connect](https://docs.saucelabs.com/reference/sauce-connect/)
-   * `SAUCE_USERNAME={id} SAUCE_ACCESS_KEY={accessKey} grunt functional`
+The functional tests run the built library (`dist/`) on a real page in a real browser.
+
+* `npm run func` runs them once in a headless browser and exits with the result. It uses your installed Chrome; set `BROWSER_CHANNEL` (for example `BROWSER_CHANNEL=msedge`) to use another Chromium-based browser.
+* `npm run dev` serves the page on `http://127.0.0.1:9999/tests/functional/page.html` for debugging in any browser. Changes to `src/` and `tests/functional/` are rebuilt; reload the page to see them.
 
 ## License
 
